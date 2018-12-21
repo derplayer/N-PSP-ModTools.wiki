@@ -1,0 +1,44 @@
+Welcome to the N-PSP-ModTools wiki! Here are some of my old reserve engineering notes:
+
+---
+
+16-bit ABGR 4444 (Texture Format) 
+(4096colors + to every color 16levels of transparency)
+12-bit color + 4-bit transparency
+ABGR and not ARGB!
+
+---
+
+Audio PCM Convert Notes
+
+Header is 20 bytes long ( 0-20 byte,0x00-0x13 )
+64 2F 1D 00 01 00 00 00 01 00 00 00 00 00 00 00 F7 02 00 00
+
+Hex 00: ?? | Crash at 00 | 01-FF are ok
+Hex 01: ?? | PCM Extra Time (??)
+Hex 02: ?? | Time | 64 2F 0A = ~15,5 seconds
+Hex 03: Always Empty
+Hex 04: 00 = 8bit pcm | 01 = 16bit pcm
+Hex 05: Always Empty
+Hex 06: Always Empty
+Hex 07: Always Empty
+Hex 08: 01 = SOUND LOOP | 02 = keine SOUND LOOP
+Hex 09: Always Empty
+Hex 10: Always Empty
+Hex 11: Always Empty
+Hex 12: Always Empty
+Hex 13: Always Empty
+Hex 14: Always Empty
+Hex 15: Always Empty
+Hex 16: 7B (44100) | F7 (22050hz) | EF (11025) | 2E (8000hz)  
+Hex 17: 01 (44100) | 02 (22050hz) | 05 (11025) | 08 (8000hz) 
+Hex 18: Always Empty
+Hex 19: Always Empty
+
+Possible Ranges (before Memory Overflow Crash)
+16bit - 22050hz (up to ~30 seconds) 
+16bit - 11025hz ? 
+16bit - 8000hz  (up to ~60 seconds)
+8bit - 22050hz  (up to ~1,30 minutes)
+8bit - 11025hz  ?
+8bit - 8000hz   (up to ~2 minutes)
